@@ -5,7 +5,7 @@
 **Status:** Ready for discovery and implementation planning  
 **Date:** 2026-12-20 (workflow revision; original 2026-11-23)  
 **Product owner:** Radith  
-**Primary implementer:** Primary general-purpose agent in Orca; optional general-purpose subagents  
+**Primary implementer:** GPT Astra 6.3 as primary orchestrator in Orca; optional general-purpose executors  
 **Language:** Engineering documents may use English; all owner-facing agent responses must be in natural Indonesian from the first reply. Site localization remains an open product decision.
 
 > **Design independence:** This PRD deliberately does not prescribe colors, fonts, visual style, component geometry, animation language, or a layout template. The primary agent owns design discovery and may delegate it when useful. Previous mockups are context, not a binding design specification. Do not replicate them by default.
@@ -265,8 +265,10 @@ No framework or hosting provider is mandated by this PRD. The primary agent must
 
 ## 12. Orca operating model
 
-One primary general-purpose engineering agent owns discovery, planning, implementation, design proposals, architecture, verification, integration and communication. The former fixed nine-role team is superseded; optional general-purpose subagents may be delegated bounded tasks only when useful.
+GPT Astra 6.3, the primary orchestrator and owner's direct point of contact, owns discovery, planning, implementation, design proposals, architecture, verification, integration and communication. The former fixed nine-role team is superseded; optional general-purpose subagents may be delegated bounded tasks only when useful.
 
+- Start with read-only planning and obtain explicit plan approval before worktree creation, executor dispatch, file modification or workspace-changing commands.
+- After approval, use isolated Git worktrees for independent executor tasks. Prefer fast, low-cost OpenCode Go models (DeepSeek Flash V4.1 preferred); when OpenCode Go usage/quota is exhausted, continue on Gemini 4 Helium via the owner's Gemini subscription. Verify configured aliases/availability, preserve worktree/commit state, and report unavailable fallback rather than silently switching to other paid services.
 - Coordinate one prioritized backlog and respect dependencies; avoid overlapping edits.
 - Delegate research, independent review, testing or isolated implementation only when it saves time or improves quality.
 - Review and validate all subagent outputs; the primary agent remains accountable.
@@ -333,7 +335,7 @@ These are not blockers to starting discovery, but must be resolved before releva
 
 ## 17. Initial engineering agent instruction
 
-Read [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) and [ORCA_START.md](ORCA_START.md) alongside this PRD. Begin with Phase 0: reconcile the actual repository and previous prototype with historical requirements. Produce an evidence-based discovery report and prioritized plan in Indonesian. Use Orca Artifacts for three materially distinct interactive directions, subject to owner approval before full implementation. Do not assume historical prototypes are final. Delegate to general-purpose subagents only when beneficial. Preserve existing working functionality and do not authorize publication of unverified content, paid services or production deployment without approval.
+Read [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) and [ORCA_START.md](ORCA_START.md) alongside this PRD. Begin with read-only Phase 0 planning: reconcile the actual repository and previous prototype with historical requirements. Produce an evidence-based discovery report and prioritized plan in Indonesian. Use Orca Artifacts for three materially distinct interactive directions, subject to owner approval before full implementation. Do not assume historical prototypes are final. Wait for explicit plan approval before creating worktrees or delegating execution. Delegate to general-purpose executors only when beneficial, using the model routing rules in ORCA_START.md. Preserve existing working functionality and do not authorize publication of unverified content, paid services or production deployment without approval.
 
 ---
 

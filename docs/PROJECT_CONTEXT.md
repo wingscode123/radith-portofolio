@@ -7,7 +7,7 @@ This document is the shared source of truth for continuing the portfolio redesig
 
 - Working title: RadithOS (provisional).
 - Owner: AI Engineer focused on Generative AI, AI agents, automation, and applied AI engineering.
-- Development environment: Orca, using one primary general-purpose agent with optional general-purpose subagents. The previous fixed-role team has been retired.
+- Development environment: Orca, using GPT Astra 6.3 as the primary orchestrator with optional general-purpose executors. The previous fixed-role team has been retired.
 - Current stage: design exploration and interactive prototyping. No final visual concept or technical stack has been approved.
 
 ## 2. Product vision
@@ -116,7 +116,9 @@ Proposed acceptance targets: Lighthouse accessibility >=95; Core Web Vitals in t
 
 ## 12. Orca workflow (current decision)
 
-One primary general-purpose engineering agent owns the project end-to-end. It may dynamically delegate independent research, review, testing or isolated implementation to general-purpose subagents when it improves efficiency. There are no permanent specialized roles. Validate delegated results, prevent conflicting edits and maintain one consolidated progress report.
+GPT Astra 6.3 is the primary orchestrator and the owner's direct point of contact. It owns the project end-to-end. It may dynamically delegate independent research, review, testing or isolated implementation to general-purpose subagents when it improves efficiency. There are no permanent specialized roles. Validate delegated results, prevent conflicting edits and maintain one consolidated progress report.
+
+Planning is read-only initially. Do not create worktrees, dispatch executors, change code or run workspace-changing operations before explicit plan approval. During approved execution, isolate independent tasks in Git worktrees and prioritize low-cost, fast OpenCode Go models (DeepSeek Flash V4.1 preferred). When OpenCode Go usage/quota is exhausted, continue remaining tasks on Gemini 4 Helium via the owner's Gemini subscription, using preserved worktree/commit state. Verify configured aliases and actual availability; report blockers rather than silently switching to other paid services.
 
 All owner-facing replies, questions, reports and recommendations must be in natural Indonesian from the first response. Use Orca Artifacts for interactive design prototypes and review; no external design-platform MCP integrations. See [ORCA_START.md](ORCA_START.md).
 
